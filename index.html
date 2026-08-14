@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SajPoshak Fashion House</title>
+<meta name="description" content="SajPoshak Fashion House — stylish and quality clothing at affordable prices.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:#fffaf7;color:#241b1b;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,247,.96);border-bottom:1px solid #eadfd9}
+nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 22px}
+.logo{font-size:25px;font-weight:800;letter-spacing:.3px;color:#6f2546}
+.logo span{display:block;font-size:11px;letter-spacing:2px;color:#8d7771;font-weight:500}
+nav a{text-decoration:none;color:#3d3030;margin-left:22px;font-weight:600}
+nav a:hover{color:#9a315e}
+.hero{max-width:1150px;margin:28px auto;padding:70px 30px;border-radius:28px;background:linear-gradient(120deg,#f3ded9,#f7eee9 55%,#ead3dc);display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.05;color:#57203b;margin:12px 0}
+.hero p{font-size:18px;max-width:570px;color:#5d4d4a}
+.badge{display:inline-block;background:#fff;border:1px solid #e4c9d2;border-radius:999px;padding:8px 15px;color:#7b3151;font-weight:700}
+.btn{display:inline-block;margin-top:25px;background:#74284b;color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+.btn.secondary{background:#fff;color:#74284b;border:1px solid #d8b9c5;margin-left:8px}
+.hero-art{min-height:330px;border-radius:24px;background:linear-gradient(145deg,#b8748c,#e8b8c3 50%,#7c3e5a);display:flex;align-items:center;justify-content:center;color:white;text-align:center;font-size:28px;font-weight:800;padding:30px;box-shadow:0 18px 40px rgba(80,30,50,.16)}
+section{max-width:1150px;margin:70px auto;padding:0 22px}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:34px;color:#57203b}
+.section-title p{color:#766664}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{padding:22px 12px;text-align:center;border:1px solid #eadbd7;border-radius:17px;background:#fff;font-weight:700;transition:.2s}
+.cat:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(70,35,45,.08)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid #eadbd7;border-radius:18px;overflow:hidden;box-shadow:0 7px 25px rgba(60,30,30,.05)}
+.product-img{height:230px;background:linear-gradient(145deg,#ead2d9,#f7e9e5);display:flex;align-items:center;justify-content:center;color:#8b5b68;font-size:18px;font-weight:700}
+.card-body{padding:17px}
+.card h3{font-size:18px;margin-bottom:5px}
+.price{font-size:20px;color:#7a2850;font-weight:800}
+.meta{font-size:13px;color:#7c6d69;margin:4px 0 12px}
+.order{display:block;text-align:center;background:#74284b;color:#fff;text-decoration:none;padding:10px;border-radius:10px;font-weight:700}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:stretch}
+.panel{background:#fff;border:1px solid #eadbd7;border-radius:20px;padding:28px}
+.panel h3{color:#6e2748;margin-bottom:10px}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.contact a{background:#fff;border:1px solid #eadbd7;padding:20px;border-radius:16px;text-decoration:none;color:#3d3030}
+footer{margin-top:70px;background:#3b202c;color:#fff;padding:35px 22px;text-align:center}
+footer p{opacity:.8;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,10,15,.55);z-index:50;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:20px;padding:25px;max-width:500px;width:100%}
+.modal-box h2{color:#6f2546;margin-bottom:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9cbc7;border-radius:10px;margin:6px 0 12px;font:inherit}
+.close{float:right;border:0;background:none;font-size:25px;cursor:pointer}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:45px 22px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.contact{grid-template-columns:1fr}nav .links{display:none}}
+@media(max-width:500px){.products{grid-template-columns:1fr}.hero h1{font-size:43px}.hero-art{min-height:220px}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+  <div class="logo">SajPoshak <span>FASHION HOUSE</span></div>
+  <div class="links">
+    <a href="#home">হোম</a><a href="#products">পণ্য</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a>
+  </div>
+</nav>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div>
+    <span class="badge">নতুন কালেকশন ২০২৬</span>
+    <h1>Elegance That Defines You</h1>
+    <p>স্টাইল, সৌন্দর্য ও মান—সব একসাথে। আপনার পছন্দের পোশাক এখন সহজেই অর্ডার করুন SajPoshak Fashion House থেকে।</p>
+    <a class="btn" href="#products">শপ নাও</a>
+    <a class="btn secondary" href="#contact">যোগাযোগ</a>
+  </div>
+  <div class="hero-art">আপনার ফ্যাশন,<br>আপনার পরিচয় ✨</div>
+</section>
+
+<section>
+<div class="section-title"><h2>ক্যাটাগরি</h2><p>আপনার পছন্দের কালেকশন বেছে নিন</p></div>
+<div class="categories">
+  <div class="cat">Indian 3 Piece</div><div class="cat">Salwar Kameez</div><div class="cat">Saree</div><div class="cat">Kurti</div><div class="cat">Hijab & Accessories</div>
+</div>
+</section>
+
+<section id="products">
+<div class="section-title"><h2>জনপ্রিয় কালেকশন</h2><p>ছবিগুলো পরে আপনার নিজের product photo দিয়ে বদলাতে পারবেন</p></div>
+<div class="products">
+  <article class="card"><div class="product-img">3 Piece Photo</div><div class="card-body"><h3>Elegant Indian 3 Piece</h3><div class="price">৳1,250</div><div class="meta">Size: M, L, XL · New</div><a class="order" href="#" onclick="openOrder('Elegant Indian 3 Piece');return false">Order Now</a></div></article>
+  <article class="card"><div class="product-img">Kurti Photo</div><div class="card-body"><h3>Premium Embroidered Kurti</h3><div class="price">৳850</div><div class="meta">Size: M, L, XL</div><a class="order" href="#" onclick="openOrder('Premium Embroidered Kurti');return false">Order Now</a></div></article>
+  <article class="card"><div class="product-img">Saree Photo</div><div class="card-body"><h3>Elegant Party Saree</h3><div class="price">৳1,650</div><div class="meta">Multiple colors available</div><a class="order" href="#" onclick="openOrder('Elegant Party Saree');return false">Order Now</a></div></article>
+  <article class="card"><div class="product-img">Hijab Photo</div><div class="card-body"><h3>Premium Hijab Collection</h3><div class="price">৳450</div><div class="meta">Multiple colors available</div><a class="order" href="#" onclick="openOrder('Premium Hijab Collection');return false">Order Now</a></div></article>
+</div>
+</section>
+
+<section id="about">
+<div class="section-title"><h2>আমাদের সম্পর্কে</h2></div>
+<div class="about">
+  <div class="panel"><h3>SajPoshak Fashion House</h3><p>আমরা stylish ও quality clothing সাশ্রয়ী দামে দেওয়ার চেষ্টা করি। Indian 3 Piece, Saree, Kurti, Hijab ও আরও বিভিন্ন ফ্যাশন কালেকশন নিয়ে আমরা কাজ করি।</p></div>
+  <div class="panel"><h3>কেন আমাদের থেকে কিনবেন?</h3><p>✨ সুন্দর ডিজাইন<br>✨ সাশ্রয়ী দাম<br>✨ অর্ডার করা সহজ<br>✨ Customer-friendly service</p></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="section-title"><h2>যোগাযোগ</h2><p>নিচের তথ্যগুলো নিজের Facebook/WhatsApp/Phone দিয়ে replace করুন</p></div>
+<div class="contact">
+  <a href="https://wa.me/8801XXXXXXXXX" target="_blank"><b>WhatsApp</b><br>অর্ডার করতে মেসেজ দিন</a>
+  <a href="https://facebook.com/" target="_blank"><b>Facebook</b><br>SajPoshak Fashion House</a>
+  <a href="tel:+8801XXXXXXXXX"><b>Phone</b><br>01XXXXXXXXX</a>
+</div>
+</section>
+</main>
+
+<footer><h3>SajPoshak Fashion House</h3><p>Elegance That Defines You · © 2026 All Rights Reserved</p></footer>
+
+<div class="modal" id="orderModal">
+<div class="modal-box">
+<button class="close" onclick="closeOrder()">×</button>
+<h2>অর্ডার করুন</h2>
+<form onsubmit="sendOrder(event)">
+<input id="product" readonly>
+<input id="name" placeholder="আপনার নাম" required>
+<input id="phone" placeholder="মোবাইল নম্বর" required>
+<textarea id="address" placeholder="সম্পূর্ণ ঠিকানা" required></textarea>
+<select id="size"><option value="">Size নির্বাচন করুন</option><option>M</option><option>L</option><option>XL</option><option>Free Size</option></select>
+<input id="qty" type="number" min="1" value="1" placeholder="Quantity">
+<button class="btn" type="submit">WhatsApp-এ Order পাঠান</button>
+</form>
+</div>
+</div>
+
+<script>
+function openOrder(name){document.getElementById('product').value=name;document.getElementById('orderModal').classList.add('show')}
+function closeOrder(){document.getElementById('orderModal').classList.remove('show')}
+function sendOrder(e){
+ e.preventDefault();
+ const whatsapp="8801XXXXXXXXX"; // এখানে তোমার WhatsApp নম্বর বসাও
+ const text=`SajPoshak Fashion House Order%0A%0AProduct: ${encodeURIComponent(document.getElementById('product').value)}%0AName: ${encodeURIComponent(document.getElementById('name').value)}%0APhone: ${encodeURIComponent(document.getElementById('phone').value)}%0AAddress: ${encodeURIComponent(document.getElementById('address').value)}%0ASize: ${encodeURIComponent(document.getElementById('size').value || 'Not specified')}%0AQuantity: ${encodeURIComponent(document.getElementById('qty').value)}`;
+ window.open(`https://wa.me/${whatsapp}?text=${text}`,'_blank');
+}
+</script>
+</body>
+</html>
